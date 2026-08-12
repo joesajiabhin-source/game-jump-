@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Realm Walker — A 2D side-scrolling action-adventure game. Journey through four worlds: Earth, Galaxy, Inferno, and Arcane Realm.">
+    <title>Realm Walker — Journey Through Four Worlds</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingOverlay">
+        <div class="loading-title">REALM WALKER</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar" id="loadingBar"></div>
+        </div>
+        <div class="loading-text">LOADING REALMS...</div>
+    </div>
+
+    <!-- Game Container -->
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+    </div>
+
+    <!-- Core Engine -->
+    <script src="js/utils.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/particles.js"></script>
+
+    <!-- Rendering -->
+    <script src="js/rendering/effects.js"></script>
+    <script src="js/rendering/sprites.js"></script>
+    <script src="js/rendering/backgrounds.js"></script>
+
+    <!-- Systems -->
+    <script src="js/progression.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/boss.js"></script>
+
+    <!-- Worlds -->
+    <script src="js/world.js"></script>
+    <script src="js/worlds/earth.js"></script>
+    <script src="js/worlds/galaxy.js"></script>
+    <script src="js/worlds/inferno.js"></script>
+    <script src="js/worlds/arcane.js"></script>
+
+    <!-- UI -->
+    <script src="js/hud.js"></script>
+    <script src="js/menu.js"></script>
+    <script src="js/worldmap.js"></script>
+    <script src="js/cinematics.js"></script>
+
+    <!-- Main Game Loop -->
+    <script src="js/main.js"></script>
+
+    <!-- Loading Complete -->
+    <script>
+        // Simulate loading progress and remove overlay
+        const loadingBar = document.getElementById('loadingBar');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        let loadProgress = 0;
+
+        function updateLoading() {
+            loadProgress += Math.random() * 30 + 10;
+            if (loadProgress >= 100) {
+                loadProgress = 100;
+                loadingBar.style.width = '100%';
+                setTimeout(() => {
+                    loadingOverlay.classList.add('hidden');
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                }, 300);
+            } else {
+                loadingBar.style.width = loadProgress + '%';
+                setTimeout(updateLoading, 100 + Math.random() * 200);
+            }
+        }
+
+        // Start loading animation after scripts load
+        window.addEventListener('load', () => {
+            updateLoading();
+        });
+    </script>
+</body>
+</html>
